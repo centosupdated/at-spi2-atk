@@ -2,7 +2,7 @@
 
 Name:           at-spi2-atk
 Version:        2.8.1
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        A GTK+ module that bridges ATK to D-Bus at-spi
 
 Group:          System Environment/Libraries
@@ -76,6 +76,12 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatk-bridge-2.0.la
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.8.1-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.8.1-3
+- Mass rebuild 2013-12-27
+
 * Wed Oct 30 2013 Rui Matos <rmatos@redhat.com> - 2.8.1-2
 - Resolves: rhbz#1024857 atspi_component_contains uses incorrect method signature
 
