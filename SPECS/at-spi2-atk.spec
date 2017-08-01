@@ -1,16 +1,17 @@
-%global atk_version 2.11.90
-%global at_spi2_core_version 2.11.2
+%global atk_version 2.15.4
+%global at_spi2_core_version 2.17.90
 
 Name:           at-spi2-atk
-Version:        2.14.1
-Release:        1%{?dist}
+Version:        2.22.0
+Release:        2%{?dist}
 Summary:        A GTK+ module that bridges ATK to D-Bus at-spi
 
-Group:          System Environment/Libraries
 License:        LGPLv2+
-URL:            http://www.linuxfoundation.org/en/AT-SPI_on_D-Bus
-#VCS: git:git://git.gnome.org/at-spi-atk
-Source0:        http://download.gnome.org/sources/at-spi2-atk/2.14/%{name}-%{version}.tar.xz
+URL:            https://wiki.linuxfoundation.org/en/AT-SPI_on_D-Bus
+Source0:        https://download.gnome.org/sources/at-spi2-atk/2.22/%{name}-%{version}.tar.xz
+
+Patch0:         0001-atk-adaptor-bridge-Fix-GList-handling-resulting-in-m.patch
+Patch1:         0001-Fix-use-after-free-when-returned-objects-hold-only-o.patch
 
 BuildRequires:  atk-devel >= %{atk_version}
 BuildRequires:  at-spi2-core-devel >= %{at_spi2_core_version}
@@ -46,6 +47,8 @@ The %{name}-devel package includes the header files for the %{name} library.
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
 
 %build
 %configure
@@ -56,7 +59,7 @@ make %{?_smp_mflags}
 
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
+%make_install
 
 rm $RPM_BUILD_ROOT%{_libdir}/gtk-2.0/modules/libatk-bridge.la
 rm $RPM_BUILD_ROOT%{_libdir}/libatk-bridge-2.0.la
@@ -65,7 +68,8 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatk-bridge-2.0.la
 %postun -p /sbin/ldconfig
 
 %files
-%doc COPYING AUTHORS README
+%doc AUTHORS README
+%license COPYING
 %dir %{_libdir}/gtk-2.0
 %dir %{_libdir}/gtk-2.0/modules
 %{_libdir}/gtk-2.0/modules/libatk-bridge.so
@@ -79,6 +83,14 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatk-bridge-2.0.la
 
 
 %changelog
+* Mon Apr 24 2017 Rui Matos <rmatos@redhat.com> - 2.22.0-2
+- Add patch to fix a memory corruption issue
+  Resolves: #1444490
+
+* Mon Sep 26 2016 Kalev Lember <klember@redhat.com> - 2.22.0-1
+- Update to 2.22.0
+- Resolves: #1386813
+
 * Mon Oct 13 2014 Kalev Lember <kalevlember@gmail.com> - 2.14.1-1
 - Update to 2.14.1
 
