@@ -1,17 +1,14 @@
-%global atk_version 2.15.4
-%global at_spi2_core_version 2.17.90
+%global atk_version 2.25.2
+%global at_spi2_core_version 2.25.3
 
 Name:           at-spi2-atk
-Version:        2.22.0
-Release:        2%{?dist}
+Version:        2.26.2
+Release:        1%{?dist}
 Summary:        A GTK+ module that bridges ATK to D-Bus at-spi
 
 License:        LGPLv2+
 URL:            https://wiki.linuxfoundation.org/en/AT-SPI_on_D-Bus
-Source0:        https://download.gnome.org/sources/at-spi2-atk/2.22/%{name}-%{version}.tar.xz
-
-Patch0:         0001-atk-adaptor-bridge-Fix-GList-handling-resulting-in-m.patch
-Patch1:         0001-Fix-use-after-free-when-returned-objects-hold-only-o.patch
+Source0:        https://download.gnome.org/sources/at-spi2-atk/2.26/%{name}-%{version}.tar.xz
 
 BuildRequires:  atk-devel >= %{atk_version}
 BuildRequires:  at-spi2-core-devel >= %{at_spi2_core_version}
@@ -47,8 +44,6 @@ The %{name}-devel package includes the header files for the %{name} library.
 
 %prep
 %setup -q
-%patch0 -p1
-%patch1 -p1
 
 %build
 %configure
@@ -83,6 +78,10 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatk-bridge-2.0.la
 
 
 %changelog
+* Tue Mar 13 2018 Kalev Lember <klember@redhat.com> - 2.26.2-1
+- Update to 2.26.2
+- Resolves: #1567135
+
 * Mon Apr 24 2017 Rui Matos <rmatos@redhat.com> - 2.22.0-2
 - Add patch to fix a memory corruption issue
   Resolves: #1444490
